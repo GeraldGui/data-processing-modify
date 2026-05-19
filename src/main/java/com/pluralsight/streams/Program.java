@@ -5,6 +5,7 @@ import com.pluralsight.Person;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Stream;
 
 public class Program {
     public static void main(String[] args) {
@@ -14,18 +15,10 @@ public class Program {
         Scanner scanner = new Scanner(System.in);
         String searchName = scanner.nextLine();
 
-        List<Person> matchingPeople = new ArrayList<>();
-        for (Person person : people) {
-            if (person.getFirstName().equalsIgnoreCase(searchName) ||
-                    person.getLastName().equalsIgnoreCase(searchName)) {
-                matchingPeople.add(person);
-            }
-        }
+        System.out.println("\nPeople with matching name:");
 
-        System.out.println("People with matching name:");
-        for (Person person : matchingPeople) {
-            System.out.println(person.getFirstName() + " " + person.getLastName());
-        }
+        people.stream().filter(person -> person.getFirstName().equalsIgnoreCase(searchName) || person.getLastName().equalsIgnoreCase(searchName)).forEach(System.out::println);
+
 
         //int averageAge = calculateAverageAge(people);
         double averageAge = calculateAverageAge(people);
@@ -64,30 +57,14 @@ public class Program {
     }*/
 
     private static double calculateAverageAge(List<Person> people) {
-        double totalAge = 0;
-        for (Person person : people) {
-            totalAge += person.getAge();
-        }
-        return totalAge / people.size();
+        return people.stream().mapToDouble(Person::getAge).average().orElse(0.0);
     }
 
     private static int findOldestAge(List<Person> people) {
-        int maxAge = Integer.MIN_VALUE;
-        for (Person person : people) {
-            if (person.getAge() > maxAge) {
-                maxAge = person.getAge();
-            }
-        }
-        return maxAge;
+        return (int) people.stream().mapToDouble(Person::getAge).max().orElse(0.0);
     }
 
     private static int findYoungestAge(List<Person> people) {
-        int minAge = Integer.MAX_VALUE;
-        for (Person person : people) {
-            if (person.getAge() < minAge) {
-                minAge = person.getAge();
-            }
-        }
-        return minAge;
+        return (int) people.stream().mapToDouble(Person::getAge).min().orElse(0.0);
     }
 }

@@ -22,4 +22,10 @@ public class Person {
     public int getAge() {
         return age;
     }
+
+    @Override
+    public String toString() {
+        return "Full Name: " + firstName + " " + lastName + " Age: " + age;
+    }
+
 }
