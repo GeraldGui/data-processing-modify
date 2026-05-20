@@ -61,10 +61,10 @@ public class Program {
     }
 
     private static int findOldestAge(List<Person> people) {
-        return (int) people.stream().mapToDouble(Person::getAge).max().orElse(0.0);
+        return people.stream().mapToInt(Person::getAge).max().orElse(0);
     }
 
     private static int findYoungestAge(List<Person> people) {
-        return (int) people.stream().mapToDouble(Person::getAge).min().orElse(0.0);
+        return people.stream().mapToInt(Person::getAge).min().orElse(0);
     }
 }
